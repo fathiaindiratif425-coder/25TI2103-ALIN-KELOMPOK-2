@@ -174,7 +174,7 @@ Unggah hasil pekerjaanmu pada penugasan di **Microsoft Teams** dengan menyertaka
 
 ## 8. Modifikasi Vektor yang Dikerjakan (Opsi 1 - Wind Zone)
 
-Saya menambahkan tile baru bernilai 3 pada `MAP` sebagai zona angin (berwarna ungu dengan tanda panah ke kanan) di `game_wasm/src/lib.rs`. Setiap frame saat pusat pemain berada di tile ini, vektor kecepatan dijumlahkan dengan vektor angin konstan w = (0.6, 0) lewat `Vec2::add`, sehingga v_baru = v + w (penjumlahan vektor Bab 3). Pada rumput kecepatan dihitung ulang dari input setiap frame, jadi dorongan angin menjadi kecepatan hanyut yang konstan dan tidak menumpuk tanpa batas. Hasil pengujian di browser: pemain terdorong ke kanan walau tidak menekan tombol, bisa melawan angin dengan menekan tombol kiri, dan tetap meluncur di dinding karena komponen yang menembus dinding dibuang oleh proyeksi ortogonal. HUD berubah menjadi "Zona angin: v baru = v + w" selama pemain berada di zona tersebut.
+Kami menambahkan tile baru bernilai 3 pada `MAP` sebagai zona angin (berwarna ungu dengan tanda panah ke kanan) di `game_wasm/src/lib.rs`. Setiap frame saat pusat pemain berada di tile ini, vektor kecepatan dijumlahkan dengan vektor angin konstan w = (0.6, 0) lewat `Vec2::add`, sehingga v_baru = v + w (penjumlahan vektor Bab 3). Pada rumput kecepatan dihitung ulang dari input setiap frame, jadi dorongan angin menjadi kecepatan hanyut yang konstan dan tidak menumpuk tanpa batas. Hasil pengujian di browser: pemain terdorong ke kanan walau tidak menekan tombol, bisa melawan angin dengan menekan tombol kiri, dan tetap meluncur di dinding karena komponen yang menembus dinding dibuang oleh proyeksi ortogonal. HUD berubah menjadi "Zona angin: v baru = v + w" selama pemain berada di zona tersebut.
 
 ### Identitas Kelompok dan Akun Uji
 
@@ -184,4 +184,18 @@ Saya menambahkan tile baru bernilai 3 pada `MAP` sebagai zona angin (berwarna un
 | 251524099 | Febiana Afra Nabila Rachman | 2D D4 / Kelompok 2 |
 | 251524100 | Fidella Rafida Ariani | 2D D4 / Kelompok 2 |
 
-`server/game.db` memuat akun uji `099` (kata sandi `Vector-Uji-2026!`, tersimpan sebagai hash Argon2id) dan akun `251524100`. Kolom `spotted_count` hasil `migrations/02_add_stats.sql` terdapat di tabel `player_saves`. Migrasi dijalankan dengan pengecekan `pragma_table_info` sehingga server aman dinyalakan ulang berkali-kali.
+### Pembagian Tugas
+
+- Fathia Indira Salsabila (098): pemilik repositori GitHub kelompok; pengujian dan bukti di Windows (cargo test, build WASM, gameplay, isi game.db, zona angin)
+- Febiana Afra Nabila Rachman (099): modifikasi Wind Zone di lib.rs; pengujian dan bukti di macOS (cargo test, build WASM, Save & Load, tabel users dan player_saves); penyusunan docs/PANDUAN_INSTALASI.md dan docs/CATATAN_PENGUJIAN.md
+- Fidella Rafida Ariani (100): pengujian dan bukti di Windows (cargo test, build WASM, gameplay, isi game.db, zona angin)
+
+### Akun Uji
+
+`server/game.db` memuat akun uji `098` (Fathia), `099` (Febiana), dan `100` (Fidella). Kata sandi tersimpan sebagai hash Argon2id. Kolom `spotted_count` hasil `migrations/02_add_stats.sql` terdapat di tabel `player_saves`. Migrasi dijalankan dengan pengecekan `pragma_table_info` sehingga server aman dinyalakan ulang berkali-kali.
+
+### Dokumentasi
+
+- [Panduan instalasi](docs/PANDUAN_INSTALASI.md)
+- [Catatan pengujian](docs/CATATAN_PENGUJIAN.md)
+- [Jobsheet](docs/JOBSHEET_BAB3_VECTOR_VALLEY.docx)
