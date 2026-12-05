@@ -186,9 +186,9 @@ Kami menambahkan tile baru bernilai 3 pada `MAP` sebagai zona angin (berwarna un
 
 ### Pembagian Tugas
 
-- Fathia Indira Salsabila (098): [isi sesuai kesepakatan kelompok]
-- Febiana Afra Nabila Rachman (099): modifikasi Wind Zone di `lib.rs`, bukti zona angin, Save & Load, pemeriksaan tabel `users` dan `player_saves`, serta `docs/CATATAN_PENGUJIAN.md`
-- Fidella Rafida Ariani (100): [isi sesuai kesepakatan kelompok]
+- Fathia Indira Salsabila (098): pemilik repositori GitHub kelompok; pengujian dan bukti di Windows (cargo test, build WASM, gameplay, isi game.db, zona angin)
+- Febiana Afra Nabila Rachman (099): modifikasi Wind Zone di lib.rs; pengujian dan bukti di macOS (cargo test, build WASM, Save & Load, tabel users dan player_saves); penyusunan docs/PANDUAN_INSTALASI.md dan docs/CATATAN_PENGUJIAN.md
+- Fidella Rafida Ariani (100): pengujian dan bukti di Windows (cargo test, build WASM, gameplay, isi game.db, zona angin)
 
 ### Akun Uji
 
